@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Evenlace | Ticketing sin fricción para LATAM</title>
+    <meta
+      name="description"
+      content="Vende entradas digitales con tu propio dominio, pagos locales y globales, y control total de tus datos. Evenlace: ticketing sin fricción para LATAM."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Evenlace | Ticketing sin fricción para LATAM"
+    />
+    <meta
+      property="og:description"
+      content="Vende entradas digitales con tu marca, acepta pagos locales y globales, y controla tus datos."
+    />
+    <meta property="og:image" content="https://example.com/og-image.jpg" />
+    <!-- Placeholder, opcional -->
+    <meta property="og:url" content="https://evenlace.example.com" />
+    <!-- Placeholder -->
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Evenlace | Ticketing sin fricción para LATAM"
+    />
+    <meta
+      name="twitter:description"
+      content="Plataforma LATAM de venta de entradas digitales con marca propia y pagos locales."
+    />
+    <meta name="twitter:image" content="https://example.com/og-image.jpg" />
+    <!-- Placeholder -->
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" />
+
+    <style>
+      /* ===========================
+       🎨 Estilos base (mobile-first)
+       - Tipografías del sistema (sin cargas externas)
+       - Variables de color
+       - Accesibilidad: tamaños, contrastes, focus visibles
+       =========================== */
+      :root {
+        --color-primary: #ff6b3d; /* coral */
+        --color-secondary: #0b3c5d; /* azul profundo */
+        --color-accent: #2dd4bf; /* turquesa */
+        --color-neutral-900: #111111;
+        --color-neutral-100: #f5f5f5;
+        --color-white: #ffffff;
+        --radius: 10px; /* borde redondeado medio */
+        --shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+        --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.06);
+        --maxw: 1100px;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans",
+          "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+        color: var(--color-neutral-900);
+        background: var(--color-white);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      a {
+        color: var(--color-secondary);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .container {
+        max-width: var(--maxw);
+        margin-inline: auto;
+        padding: 24px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        background: var(--color-primary);
+        color: var(--color-white);
+        font-weight: 600;
+        box-shadow: var(--shadow-sm);
+        cursor: pointer;
+        transition: transform 0.05s ease, box-shadow 0.2s ease,
+          background 0.2s ease, border-color 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+      }
+      .btn:focus {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 2px;
+      }
+      .btn.secondary {
+        background: var(--color-white);
+        color: var(--color-secondary);
+        border-color: var(--color-secondary);
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--color-neutral-100);
+        color: var(--color-secondary);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        background: var(--color-white);
+        border-bottom: 1px solid #eaeaea;
+        z-index: 10;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: linear-gradient(
+          135deg,
+          var(--color-primary),
+          var(--color-accent)
+        );
+        box-shadow: var(--shadow-sm);
+      }
+      /* Hero */
+      .hero {
+        background: radial-gradient(
+            1200px 400px at 50% -100px,
+            rgba(45, 212, 191, 0.15),
+            transparent 60%
+          ),
+          linear-gradient(0deg, #fff, #fff);
+      }
+      .hero h1 {
+        font-size: clamp(28px, 6vw, 48px);
+        line-height: 1.1;
+        margin: 0;
+      }
+      .hero p {
+        font-size: clamp(16px, 2.8vw, 20px);
+        color: #333;
+        margin: 12px 0 20px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      /* Secciones */
+      section {
+        padding: 56px 0;
+      }
+      .cards {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1fr;
+      }
+      .card {
+        border: 1px solid #eee;
+        border-radius: var(--radius);
+        padding: 18px;
+        background: #fff;
+        box-shadow: var(--shadow-sm);
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+      .list {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .list li {
+        margin: 8px 0;
+      }
+      .how {
+        background: var(--color-neutral-100);
+      }
+      .steps {
+        display: grid;
+        gap: 16px;
+      }
+      .steps ol {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .quote {
+        font-style: italic;
+      }
+      .testi {
+        display: grid;
+        gap: 16px;
+      }
+      .capture {
+        background: radial-gradient(
+            800px 300px at 10% -50px,
+            rgba(255, 107, 61, 0.15),
+            transparent 60%
+          ),
+          linear-gradient(0deg, #fff, #fff);
+      }
+      /* Formulario */
+      form {
+        display: grid;
+        gap: 12px;
+      }
+      label {
+        font-weight: 600;
+      }
+      input[type="text"],
+      input[type="email"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: var(--radius);
+        background: #fff;
+        color: var(--color-neutral-900);
+      }
+      input:focus {
+        outline: 3px solid var(--color-accent);
+        border-color: transparent;
+      }
+      .form-row {
+        display: grid;
+        gap: 12px;
+      }
+      .consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .consent input {
+        margin-top: 3px;
+      }
+      .status {
+        min-height: 24px;
+        font-size: 14px;
+      }
+      .status[aria-live] {
+        padding: 4px 0;
+      }
+      .hint {
+        font-size: 12px;
+        color: #555;
+      }
+      .visually-hidden {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      /* Footer */
+      footer {
+        background: var(--color-neutral-100);
+        border-top: 1px solid #eaeaea;
+      }
+      .foot-grid {
+        display: grid;
+        gap: 12px;
+      }
+      .links {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      /* Responsive */
+      @media (min-width: 720px) {
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .testi {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .foot-grid {
+          grid-template-columns: 1fr auto;
+        }
+        .form-row {
+          grid-template-columns: 1fr 1fr;
+        }
+        .steps {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1024px) {
+        .cards {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      /* Accesibilidad extra para estados */
+      .is-loading {
+        opacity: 0.8;
+        pointer-events: none;
+      }
+      .is-success {
+        color: #0a7a40;
+      }
+      .is-error {
+        color: #9b1c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =========================================
+       🔧 Comentarios de edición rápida:
+       - Cambia el logo en .brand-logo si usas imagen (ver <header>)
+       - Colores en :root
+       - Enlaces del footer
+       - Action de Mailchimp: busca el TODO en el <form>
+       ========================================= -->
+
+    <header role="banner" aria-label="Cabecera del sitio">
+      <div
+        class="container"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+        "
+      >
+        <a href="#" class="brand" aria-label="Inicio">
+          <!-- TODO: sustituye por <img src="/ruta/logo.svg" alt="Evenlace" height="28" /> si tienes logo -->
+          <span class="brand-logo" aria-hidden="true"></span>
+          <strong>Evenlace</strong>
+        </a>
+        <nav aria-label="Primaria">
+          <a href="#beneficios" class="badge">Nuevo en LATAM</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <h1 id="hero-title">Ticketing sin fricción para LATAM 🚀</h1>
+          <p>
+            Evenlace te permite vender entradas digitales con tu
+            <strong>propio dominio</strong>, cobrar con
+            <strong>métodos locales y globales</strong>, y quedarte con el
+            <strong>control total de tus datos</strong>.
+          </p>
+          <div class="actions">
+            <a href="#captura" class="btn" aria-label="Quiero enterarme"
+              >Quiero enterarme</a
+            >
+            <a
+              href="#beneficios"
+              class="btn secondary"
+              aria-label="Ver beneficios"
+              >Ver beneficios</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- BENEFICIOS -->
+      <section id="beneficios" aria-labelledby="beneficios-title">
+        <div class="container">
+          <h2 id="beneficios-title">Beneficios para organizadores 🎟️</h2>
+          <div class="cards" role="list">
+            <article class="card" role="listitem">
+              <h3>Marca propia (white-label)</h3>
+              <p>
+                Usa tu dominio, estilos y experiencia. Nada de marcas invasivas.
+              </p>
+            </article>
+            <article class="card" role="listitem">
+              <h3>Pagos locales y globales</h3>
+              <p>
+                Tarjetas, pago móvil, Binance, transferencias, wallets y más.
+              </p>
+            </article>
+            <article class="card" role="listitem">
+              <h3>Control de datos</h3>
+              <p>Audiencias, pixel/UTM, exportaciones y API para integrarte.</p>
+            </article>
+            <article class="card" role="listitem">
+              <h3>Herramientas de gestión</h3>
+              <p>Cupos, categorías, descuentos, invitaciones y reportes.</p>
+            </article>
+            <article class="card" role="listitem">
+              <h3>App de check-in</h3>
+              <p>Escaneo QR online/offline, múltiples accesos y roles.</p>
+            </article>
+          </div>
+          <div class="actions" style="margin-top: 16px">
+            <a
+              href="#captura"
+              class="btn secondary"
+              aria-label="Quiero enterarme desde beneficios"
+              >Quiero enterarme</a
+            >
+          </div>
+
+          <hr
+            style="margin: 32px 0; border: none; border-top: 1px solid #eee"
+          />
+
+          <h2>Beneficios para compradores 🙌</h2>
+          <ul class="list" aria-label="Lista de beneficios para compradores">
+            <li>
+              <strong>Compra en 2 minutos</strong>: sin fricción ni registros
+              obligatorios.
+            </li>
+            <li>
+              <strong>Métodos de pago favoritos</strong>: locales,
+              internacionales y cuotas cuando aplique.
+            </li>
+            <li>
+              <strong>Check-in sin filas</strong>: QR en el móvil y acceso ágil.
+            </li>
+            <li>
+              <strong>Seguridad</strong>: antifraude, tokens y confirmación
+              inmediata.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CÓMO FUNCIONA -->
+      <section class="how" aria-labelledby="como-title">
+        <div class="container">
+          <h2 id="como-title">Cómo funciona</h2>
+          <div class="steps">
+            <article class="card" aria-labelledby="org-title">
+              <h3 id="org-title">Para organizadores</h3>
+              <ol>
+                <li>Crea tu evento, categorías y precios.</li>
+                <li>Conecta pagos y tu dominio.</li>
+                <li>Publica y promociona.</li>
+                <li>Controla ventas y realiza check-in con la app.</li>
+              </ol>
+            </article>
+            <article class="card" aria-labelledby="asis-title">
+              <h3 id="asis-title">Para asistentes</h3>
+              <ol>
+                <li>Elige entradas y paga en tu moneda.</li>
+                <li>Recibe el ticket con QR al instante.</li>
+                <li>Llega y escanea: ¡adentro!</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIOS -->
+      <section aria-labelledby="testi-title">
+        <div class="container">
+          <h2 id="testi-title">Lo que dicen</h2>
+          <div class="testi" role="list">
+            <blockquote class="card quote" role="listitem">
+              “Pasamos a vender en nuestro dominio y subimos la conversión 18%.”
+              <footer>— <strong>María G.</strong>, Festival Andino</footer>
+            </blockquote>
+            <blockquote class="card quote" role="listitem">
+              “El check-in con múltiples puertas nos ahorró 40 min de cola.”
+              <footer>— <strong>Diego R.</strong>, Liga Urbana</footer>
+            </blockquote>
+            <blockquote class="card quote" role="listitem">
+              “Pagué con mi método local y el QR llegó al toque.”
+              <footer>— <strong>Camila P.</strong></footer>
+            </blockquote>
+            <blockquote class="card quote" role="listitem">
+              “Entré directo sin imprimir nada. 10/10.”
+              <footer>— <strong>Julián S.</strong></footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPTURA / MAILCHIMP -->
+      <section id="captura" class="capture" aria-labelledby="captura-title">
+        <div class="container">
+          <h2 id="captura-title">Lanza tus ventas con Evenlace</h2>
+          <p>
+            Déjanos tu email y te avisamos cuando abramos acceso en tu país.
+          </p>
+
+          <!--
+          📬 Instrucciones Mailchimp:
+          - Reemplaza la URL del atributo action con tu URL real de Mailchimp.
+          - Ejemplo: https://xxxxxx.list-manage.com/subscribe/post?u=...&id=...
+          - El formulario usa target a un iframe oculto para no recargar la página.
+          - Mostrar mensajes: loading / éxito / error.
+        -->
+          <form
+            id="mc-form"
+            method="POST"
+            target="hidden_iframe"
+            action="https://gmail.us22.list-manage.com/subscribe/post?u=cf213cc386fbfdaa3178bd351&amp;id=42f30c627a&amp;f_id=0054c2e1f0"
+            aria-describedby="mc-status"
+          >
+            <!-- TODO: pega aquí tu action de Mailchimp -->
+            <div class="form-row">
+              <div>
+                <label for="mc-name">Nombre (opcional)</label>
+                <input
+                  id="mc-name"
+                  name="FNAME"
+                  type="text"
+                  autocomplete="given-name"
+                  placeholder="Tu nombre"
+                />
+              </div>
+              <div>
+                <label for="mc-email"
+                  >Email
+                  <span class="visually-hidden">(obligatorio)</span></label
+                >
+                <input
+                  id="mc-email"
+                  name="EMAIL"
+                  type="email"
+                  required
+                  inputmode="email"
+                  autocomplete="email"
+                  placeholder="tu@email.com"
+                />
+              </div>
+            </div>
+
+            <!-- Honeypot anti-spam -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="mc-company">No completar este campo</label>
+              <input
+                id="mc-company"
+                type="text"
+                name="COMPANY"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="consent">
+              <input id="mc-consent" name="CONSENT" type="checkbox" required />
+              <label for="mc-consent"
+                >Acepto recibir comunicaciones de Evenlace y confirmo que puedo
+                retirar mi consentimiento en cualquier momento.
+                <span class="hint">(GDPR/LPDP)</span></label
+              >
+            </div>
+
+            <button
+              class="btn"
+              id="mc-submit"
+              type="submit"
+              aria-label="Quiero enterarme"
+            >
+              Quiero enterarme
+            </button>
+
+            <div id="mc-status" class="status" aria-live="polite"></div>
+
+            <!-- Iframe oculto para capturar respuesta de Mailchimp sin recargar -->
+            <iframe
+              name="hidden_iframe"
+              id="hidden_iframe"
+              title="Mailchimp"
+              style="display: none"
+            ></iframe>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer role="contentinfo">
+      <div class="container foot-grid">
+        <p>
+          Evenlace es la plataforma LATAM para vender entradas digitales con tu
+          propia marca.
+        </p>
+        <nav class="links" aria-label="Enlaces de pie">
+          <!-- TODO: Reemplaza href con las URLs reales -->
+          <a href="mailto:contacto@evenlace.com">Contacto</a>
+          <a href="https://instagram.com/evenlace" target="_blank">Instagram</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      // ===========================
+      // JS mínimo (vanilla)
+      // - Estados del botón (loading)
+      // - Validaciones básicas
+      // - Mensajes accesibles (aria-live)
+      // - Modo "simulado" si no hay action configurado todavía
+      // ===========================
+      (function () {
+        var form = document.getElementById("mc-form");
+        var submit = document.getElementById("mc-submit");
+        var status = document.getElementById("mc-status");
+        var iframe = document.getElementById("hidden_iframe");
+
+        function setLoading(on) {
+          if (on) {
+            submit.classList.add("is-loading");
+            submit.disabled = true;
+            status.textContent = "Cargando…";
+          } else {
+            submit.classList.remove("is-loading");
+            submit.disabled = false;
+          }
+        }
+
+        function success() {
+          status.classList.remove("is-error");
+          status.classList.add("is-success");
+          status.textContent = "¡Listo! Pronto te contactaremos ✉️";
+          form.reset();
+        }
+
+        function error(msg) {
+          status.classList.remove("is-success");
+          status.classList.add("is-error");
+          status.textContent = msg || "Hubo un error. Intenta de nuevo.";
+        }
+
+        // Detecta envío completo cuando Mailchimp responde y el iframe carga
+        iframe.addEventListener("load", function () {
+          // Si hay action real, asumimos éxito tras carga del iframe
+          if (form.getAttribute("action")) {
+            setLoading(false);
+            success();
+          }
+        });
+
+        form.addEventListener(
+          "submit",
+          function (e) {
+            // Validaciones mínimas
+            var email = document.getElementById("mc-email").value.trim();
+            var hp = document.getElementById("mc-company").value.trim();
+            var consent = document.getElementById("mc-consent").checked;
+
+            if (hp) {
+              // honeypot activado
+              e.preventDefault();
+              error("Error de validación.");
+              return;
+            }
+            if (!email) {
+              e.preventDefault();
+              error("Por favor, ingresa tu email.");
+              return;
+            }
+            if (!consent) {
+              e.preventDefault();
+              error("Debes aceptar el consentimiento.");
+              return;
+            }
+
+            // Si no hay action configurado aún, simulamos el flujo
+            if (!form.getAttribute("action")) {
+              e.preventDefault();
+              setLoading(true);
+              setTimeout(function () {
+                setLoading(false);
+                success();
+              }, 900);
+              return;
+            }
+
+            // Con action real: dejamos enviar al iframe oculto
+            setLoading(true);
+            // No prevenimos el submit: Mailchimp responde en el iframe -> evento 'load' gestiona éxito
+          },
+          false
+        );
+      })();
+    </script>
+  </body>
+</html>
